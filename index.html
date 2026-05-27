@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>LinkedIn Content Series — CoverPanda & B&B</title>
+<style>
+:root {
+  color-scheme: light;
+  --ink: #14131a;
+  --ink-soft: #4b4955;
+  --ink-mute: #8a8794;
+  --rule: #e7e4dc;
+  --bg: #fafaf7;
+  --paper: #ffffff;
+  --rollup: #3a2cb5;
+  --rollup-soft: #ece9ff;
+  --services: #c25a18;
+  --services-soft: #fde8d6;
+  --bandb: #1e5a3c;
+  --bandb-soft: #d8ebde;
+  --accent: #b8932f;
+  --accent-soft: #f5ecd0;
+  --p1: #0d6e8c;
+  --p1-soft: #dcecf3;
+  --p2: #6b3fa0;
+  --p2-soft: #ede5f8;
+  --p3: #2d6e4e;
+  --p3-soft: #d5ede2;
+  --p4: #8c3a0d;
+  --p4-soft: #f5ddd0;
+  --p5: #14131a;
+  --p5-soft: #ece9e0;
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --serif: "Iowan Old Style", "Palatino", Georgia, serif;
+  --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --radius: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+/* ── Layout ── */
+.page { max-width: 960px; margin: 0 auto; padding: 0 24px 80px; }
+
+/* ── Header ── */
+.header { padding: 40px 0 32px; border-bottom: 1px solid var(--rule); margin-bottom: 36px; }
+.header .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--ink-mute); margin-bottom: 10px; }
+.header h1 { font-family: var(--serif); font-size: 34px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); }
+.header .sub { font-size: 14px; color: var(--ink-soft); margin-top: 10px; max-width: 620px; line-height: 1.55; }
+.header .meta-row { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.header .meta-item { font-size: 12px; color: var(--ink-mute); }
+.header .meta-item b { color: var(--ink); font-weight: 600; }
+
+/* ── Tabs ── */
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 28px; border-bottom: 1px solid var(--rule); padding-bottom: 0; }
+.tab { font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 8px 8px 0 0; border: 1px solid transparent; border-bottom: none; cursor: pointer; color: var(--ink-mute); background: transparent; transition: all .15s; position: relative; bottom: -1px; }
+.tab:hover { color: var(--ink); background: var(--paper); }
+.tab.active { color: var(--ink); background: var(--paper); border-color: var(--rule); border-bottom-color: var(--paper); }
+.tab .tab-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+/* ── Post panel ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+.post-card { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+.post-card .post-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--rule); display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.post-card .post-meta { flex: 1; }
+.post-card .post-number { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; margin-bottom: 6px; }
+.post-card .post-title { font-family: var(--serif); font-size: 22px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; color: var(--ink); }
+.post-card .post-angle { font-size: 13px; color: var(--ink-mute); margin-top: 6px; }
+.post-card .copy-btn { flex-shrink: 0; font-size: 12px; font-weight: 600; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink-soft); cursor: pointer; transition: all .15s; white-space: nowrap; }
+.post-card .copy-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.post-card .copy-btn.copied { background: #1e5a3c; color: #fff; border-color: #1e5a3c; }
+
+.post-body { padding: 24px; }
+.post-copy { font-size: 15px; line-height: 1.75; color: var(--ink); white-space: pre-wrap; word-break: break-word; background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 20px 22px; font-family: var(--sans); }
+
+/* ── Context strip ── */
+.context-strip { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-top: 20px; }
+.context-item { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; }
+.context-item .ctx-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-mute); font-weight: 600; margin-bottom: 6px; }
+.context-item .ctx-val { font-size: 13px; color: var(--ink); line-height: 1.45; }
+
+/* ── Entity tags ── */
+.entity-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.tag { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 999px; }
+.tag.rollup { background: var(--rollup-soft); color: var(--rollup); }
+.tag.services { background: var(--services-soft); color: var(--services); }
+.tag.bandb { background: var(--bandb-soft); color: var(--bandb); }
+.tag.all { background: #ece9e0; color: #4b4955; }
+
+/* ── Sources ── */
+.sources { margin-top: 20px; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 20px; }
+.sources .src-label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-mute); font-weight: 600; margin-bottom: 10px; }
+.sources ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+.sources ul li { font-size: 12.5px; color: var(--ink-soft); }
+.sources ul li a { color: var(--rollup); text-decoration: none; }
+.sources ul li a:hover { text-decoration: underline; }
+.sources ul li .src-date { color: var(--ink-mute); font-size: 11px; margin-left: 6px; }
+
+/* ── Reference section ── */
+.ref-section { margin-top: 48px; padding-top: 32px; border-top: 2px solid var(--rule); }
+.ref-section h2 { font-family: var(--serif); font-size: 24px; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 6px; }
+.ref-section .ref-sub { font-size: 13.5px; color: var(--ink-mute); margin-bottom: 24px; }
+.ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ref-col h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 700; color: var(--ink-mute); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.ref-list { display: flex; flex-direction: column; gap: 10px; }
+.ref-item { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; }
+.ref-item a { font-size: 13px; font-weight: 500; color: var(--rollup); text-decoration: none; display: block; line-height: 1.4; }
+.ref-item a:hover { text-decoration: underline; }
+.ref-item .ref-source { font-size: 11px; color: var(--ink-mute); margin-top: 4px; }
+.ref-item .ref-date { display: inline-block; font-size: 10.5px; background: #f0ece2; color: var(--ink-mute); border-radius: 4px; padding: 1px 6px; margin-top: 4px; font-weight: 600; }
+
+/* ── Entity legend ── */
+.legend { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 32px; padding: 18px 20px; background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius); }
+.legend .leg-item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; }
+.legend .leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Progress bar ── */
+.series-progress { display: flex; gap: 4px; margin-bottom: 24px; }
+.prog-step { flex: 1; height: 4px; border-radius: 2px; background: var(--rule); transition: background .2s; }
+.prog-step.done { background: var(--ink-mute); }
+.prog-step.active { background: var(--ink); }
+
+@media (max-width: 680px) {
+  .context-strip, .ref-grid { grid-template-columns: 1fr; }
+  .header h1 { font-size: 26px; }
+  .tabs { gap: 2px; }
+  .tab { font-size: 11px; padding: 6px 10px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">CoverPanda HoldCo + B&amp;B Management Co</div>
+    <h1>LinkedIn Content Series<br/>Built to Exit — 5 Posts</h1>
+    <p class="sub">A curated series connecting 2026 franchise industry trends to CoverPanda's three-entity positioning. Targets franchisors (Zors) and investors/advisors. All sources confirmed 2026.</p>
+    <div class="meta-row">
+      <span class="meta-item"><b>Posts</b> · 5 drafts, ready to workshop</span>
+      <span class="meta-item"><b>Audience</b> · Franchisors (Zors) + Investors/Advisors</span>
+      <span class="meta-item"><b>Arc</b> · State of industry → Fractional → Onboarding → PE window → Thesis</span>
+      <span class="meta-item"><b>Drafted</b> · May 27, 2026</span>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs" id="tabs">
+    <button class="tab active" onclick="switchTab(0)"><span class="tab-dot" style="background:#0d6e8c"></span>Post 1 · Industry</button>
+    <button class="tab" onclick="switchTab(1)"><span class="tab-dot" style="background:#6b3fa0"></span>Post 2 · Fractional</button>
+    <button class="tab" onclick="switchTab(2)"><span class="tab-dot" style="background:#2d6e4e"></span>Post 3 · Onboarding</button>
+    <button class="tab" onclick="switchTab(3)"><span class="tab-dot" style="background:#8c3a0d"></span>Post 4 · PE Window</button>
+    <button class="tab" onclick="switchTab(4)"><span class="tab-dot" style="background:#14131a"></span>Post 5 · Thesis</button>
+  </div>
+
+  <!-- POST 1 -->
+  <div class="panel active" id="panel-0">
+    <div class="series-progress">
+      <div class="prog-step active"></div>
+      <div class="prog-step"></div>
+      <div class="prog-step"></div>
+      <div class="prog-step"></div>
+      <div class="prog-step"></div>
+    </div>
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-meta">
+          <div class="post-number" style="color:#0d6e8c">Post 01 of 05</div>
+          <div class="post-title">State of the Industry</div>
+          <div class="post-angle">The gap between franchising's scale and its infrastructure — sets the stage for the whole series.</div>
+        </div>
+        <button class="copy-btn" onclick="copyPost(0)">Copy post</button>
+      </div>
+      <div class="post-body">
+        <div class="post-copy" id="copy-0">The U.S. franchise industry will generate over $920 billion in economic output this year.
+
+845,000 locations. 8.9 million jobs. 12,000 new franchised businesses opening in 2026 alone.
+
+And consumer interest in franchising just hit an all-time high.
+
+By every measure, the industry is thriving.
+
+So here's the number that should give every franchisor pause:
+
+Only 1 in 4 franchise operators is using any AI tools in their business today.
+
+That gap — between the industry's scale and its infrastructure — is the most important story in franchising right now.
+
+The brands on the sidelines will look back on 2026 as the year the window was open.
+
+The ones building now will look back on it as the year they won.
+
+H2 is when decisions get made. 2027 is when they show up in the numbers.</div>
+
+        <div class="context-strip">
+          <div class="context-item">
+            <div class="ctx-label">Hook strategy</div>
+            <div class="ctx-val">Lead with scale, flip with the infrastructure gap. Forces the reader to hold both numbers at once.</div>
+          </div>
+          <div class="context-item">
+            <div class="ctx-label">Tone</div>
+            <div class="ctx-val">Insider intelligence. Not promotional. Positions Taylor as a trusted industry observer.</div>
+          </div>
+          <div class="context-item">
+            <div class="ctx-label">CTA intent</div>
+            <div class="ctx-val">No hard CTA — sets up the series. Let the comments come to you.</div>
+          </div>
+        </div>
+
+        <div class="entity-tags">
+          <span class="tag all">All three entities</span>
+          <span class="tag rollup">Rollup</span>
+          <span class="tag services">CoverPanda Services</span>
+          <span class="tag bandb">B&amp;B</span>
+        </div>
+
+        <div class="sources">
+          <div class="src-label">Sources</div>
+          <ul>
+            <li><a href="https://www.franchise.org/2026/02/ifa-predicts-steady-growth-for-franchising-in-2026-economic-outlook/" target="_blank">IFA Predicts Steady Growth for Franchising in 2026 — IFA</a><span class="src-date">Feb 2026</span></li>
+            <li><a href="https://tour.franchisebusinessreview.com/posts/key-forces-shaping-franchising-in-the-year-ahead/" target="_blank">Significant Shifts in Franchising in 2026 — Franchise Business Review</a><span class="src-date">2026</span></li>
+            <li><a href="https://frandata.com/u-s-franchisings-economic-outlook-in-2026-jobs-output-and-growth/" target="_blank">U.S. Franchising's Economic Outlook in 2026 — FRANdata</a><span class="src-date">2026</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 2 -->
+  <div class="panel" id="panel-1">
+    <div class="series-progress">
+      <div class="prog-step done"></div>
+      <div class="prog-step active"></div>
+      <div class="prog-step"></div>
+      <div class="prog-step"></div>
+      <div class="prog-step"></div>
+    </div>
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-meta">
+          <div class="post-number" style="color:#6b3fa0">Post 02 of 05</div>
+          <div class="post-title">The Fractional Talent Unlock</div>
+          <div class="post-angle">Emerging Brand Purgatory — the math problem every founder hits between 5–15 units, and the infrastructure shift changing it.</div>
+        </div>
+        <button class="copy-btn" onclick="copyPost(1)">Copy post</button>
+      </div>
+      <div class="post-body">
+        <div class="post-copy" id="copy-1">If you've ever tried to scale a franchise brand from 5 units to 50, you know the math problem.
+
+You need a Director of Franchise Development.
+That's $120–160k base. Add benefits, commissions, tech stack — you're at $200k before the first deal closes.
+
+But you're only projecting 5–10 new units this year.
+
+The numbers don't work. So the founder becomes the salesperson, the ops lead, and the brand steward — all at once. Growth stalls. Leads go cold. Investors see the plateau and get cautious.
+
+The industry has a name for it: Emerging Brand Purgatory.
+
+What's changing in 2026 is the same shift that reshaped the C-suite everywhere else: fractional leadership.
+
+Franchise Business Review named it one of the most significant shifts in franchising this year. Fractional development directors. Fractional CFOs. Fractional general counsel. Enterprise-level expertise without the enterprise price tag — available in weeks, not months.
+
+The brands breaking out of purgatory aren't the ones who found more capital. They're the ones who found smarter infrastructure.
+
+That's what we're building at CoverPanda — fractional financial leadership at the brand level, and the back-office infrastructure that makes every franchisee underneath more profitable from day one.</div>
+
+        <div class="context-strip">
+          <div class="context-item">
+            <div class="ctx-label">Hook strategy</div>
+            <div class="ctx-val">The $200k math problem is visceral and specific. Every emerging brand founder has felt it. Name the pain before offering the frame.</div>
+          </div>
+          <div class="context-item">
+            <div class="ctx-label">Tone</div>
+            <div class="ctx-val">Founder empathy first. Then insight. Then CoverPanda — don't lead with the company, lead with the problem.</div>
+          </div>
+          <div class="context-item">
+            <div class="ctx-label">CTA intent</div>
+            <div class="ctx-val">Soft brand intro. Invites conversation — "sound familiar?" works as a comment prompt.</div>
+          </div>
+        </div>
+
+        <div class="entity-tags">
+          <span class="tag services">CoverPanda Services — primary</span>
+          <span class="tag bandb">B&amp;B</span>
+        </div>
+
+        <div class="sources">
+          <div class="src-label">Sources</div>
+          <ul>
+            <li><a href="https://tour.franchisebusinessreview.com/posts/key-forces-shaping-franchising-in-the-year-ahead/" target="_blank">Significant Shifts in Franchising in 2026 — Franchise Business Review</a><span class="src-date">2026</span></li>
+            <li><a href="https://franlift.com/struggling-with-stalled-growth-how-fractional-franchise-sales-breaks-emerging-brand-purgatory/" target="_blank">How Fractional Franchise Sales Breaks "Emerging Brand Purgatory" — FranLift</a><span class="src-date">2026</span></li>
+            <li><a href="https://enderezalaw.com/the-smart-franchisors-2026-strategy-partnering-with-fractional-general-counsel-for-legal-readiness/" target="_blank">2026 Franchise Strategy: Why Fractional General Counsel Matters — Endereza Law</a><span class="src-date">2026</span></li>
+            <li><a href="https://www.thefranchisewoman.com/2026/03/25/building-franchise-growth-that-fits-fractional-leadership-systems-and-community/" target="_blank">Building Franchise Growth That Fits — The Franchise Woman</a><span class="src-date">Mar 25, 2026</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 3 -->
+  <div class="panel" id="panel-2">
+    <div class="series-progress">
+      <div class="prog-step done"></div>
+      <div class="prog-step done"></div>
+      <div class="prog-step active"></div>
+      <div class="prog-step"></div>
+      <div class="prog-step"></div>
+    </div>
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-meta">
+          <div class="post-number" style="color:#2d6e4e">Post 03 of 05</div>
+          <div class="post-title">Onboarding Is Where Brands Win or Lose</div>
+          <div class="post-angle">The most expensive mistake in franchising isn't a bad hire — it's a franchisee who signs and gets lost.</div>
+        </div>
+        <button class="copy-btn" onclick="copyPost(2)">Copy post</button>
+      </div>
+      <div class="post-body">
+        <div class="post-copy" id="copy-2">The most expensive mistake in franchising isn't a bad hire. It isn't even a bad location.
+
+It's a franchisee who signs and gets lost.
+
+Franchising.com put it plainly this month: onboarding is "intensive care." It's the period between signing and stability — and if you treat it like a checklist instead of a core driver of performance, you don't just lose that franchisee. You lose the brand's story, the validation calls, the resale value, and the next investor's confidence.
+
+Today's franchisees are different than they were five years ago. They're multi-unit operators, career-changers, PE-backed. They expect dashboards. Playbooks. Coaching on their unit economics. Real answers to real questions.
+
+Franchise Business Review's 2026 research is clear: franchisors who underinvest in support infrastructure see weaker validation, slower development, and higher churn. The ones who treat support as a competitive advantage are pulling away.
+
+At CoverPanda, the moment a franchisee signs is when we go to work. Automated onboarding rooms. Royalty flows live before the doors open. Preferred financial vendor status built in from day one.
+
+Not an afterthought — the wedge.
+
+The brands that win aren't the ones who close the most deals. They're the ones who turn the most signings into successful operators.</div>
+
+        <div class="context-strip">
+          <div class="context-item">
+            <div class="ctx-label">Hook strategy</div>
+            <div class="ctx-val">Subverts expectations — the expensive mistake isn't what they think. Creates the pause that earns the read-through.</div>
+          </div>
+          <div class="context-item">
+            <div class="ctx-label">Tone</div>
+            <div class="ctx-val">Performance-partner language. CoverPanda as operational ally, not vendor. Mirrors FBR's framing intentionally.</div>
+          </div>
+          <div class="context-item">
+            <div class="ctx-label">CTA intent</div>
+            <div class="ctx-val">The Rollup Onboarding Rooms product surface + Services preferred vendor intro. Direct but not salesy.</div>
+          </div>
+        </div>
+
+        <div class="entity-tags">
+          <span class="tag rollup">Rollup — Onboarding Rooms</span>
+          <span class="tag services">CoverPanda Services</span>
+        </div>
+
+        <div class="sources">
+          <div class="src-label">Sources</div>
+          <ul>
+            <li><a href="https://www.franchising.com/articles/20260322_from_signing_to_stability_onboarding_is_the_most_critical_phase_in_fran.html" target="_blank">From Signing to Stability: Onboarding is the Most Critical Phase — Franchising.com</a><span class="src-date">Mar 22, 2026</span></li>
+            <li><a href="https://tour.franchisebusinessreview.com/posts/key-forces-shaping-franchising-in-the-year-ahead/" target="_blank">Significant Shifts in Franchising in 2026 — Franchise Business Review</a><span class="src-date">2026</span></li>
+            <li><a href="https://tour.franchisebusinessreview.com/posts/franchising-predictions-2026/" target="_blank">Top Franchising Predictions for 2026 — Franchise Business Review</a><span class="src-date">2026</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 4 -->
+  <div class="panel" id="panel-3">
+    <div class="series-progress">
+      <div class="prog-step done"></div>
+      <div class="prog-step done"></div>
+      <div class="prog-step done"></div>
+      <div class="prog-step active"></div>
+      <div class="prog-step"></div>
+    </div>
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-meta">
+          <div class="post-number" style="color:#8c3a0d">Post 04 of 05</div>
+          <div class="post-title">The PE Window Is Open. Are You Ready?</div>
+          <div class="post-angle">31,000 PE-backed businesses past their hold windows. The brands acquired at strong multiples in 2027–28 are building exit-readiness now.</div>
+        </div>
+        <button class="copy-btn" onclick="copyPost(3)">Copy post</button>
+      </div>
+      <div class="post-body">
+        <div class="post-copy" id="copy-3">31,000 private equity-backed franchise businesses are past their typical hold window right now.
+
+Goldman Sachs is citing a 40% industry jump in deal volume heading into 2026. FRANdata's managing director called it "an active and possibly crowded year" for transactions.
+
+The franchise M&A window is open.
+
+But here's what most founders miss: PE in 2026 is sharper than it was in 2021.
+
+Alicia Miller — author of Big Money in Franchising and Franchise Times columnist — wrote it plainly in April: "There is more scrutiny now in M&A processes around what infrastructure has been created."
+
+Not valuation. Infrastructure.
+
+They want clean unit economics. Reliable performance data. A management team that can open units and drive franchisee profitability. A growth story that pencils out.
+
+The brands getting acquired at strong multiples in 2027 aren't the ones who started preparing when the banker called. They're the ones who built exit-readiness into the operating model from day one.
+
+Clean books. Franchisee P&L visibility. Royalty data you can actually show a buyer. A data room that answers questions before they're asked.
+
+That infrastructure isn't something you bolt on before a process. It's what CoverPanda is built to give you from unit one.</div>
+
+        <div class="context-strip">
+          <div class="context-item">
+            <div class="ctx-label">Hook strategy</div>
+            <div class="ctx-val">The 31,000 stat is striking and credible. Immediately creates urgency for anyone in the ecosystem without being alarmist.</div>
+          </div>
+          <div class="context-item">
+            <div class="ctx-label">Tone</div>
+            <div class="ctx-val">Investor-facing language. Confident, data-grounded. The Alicia Miller quote adds credibility — she's well-known in the space.</div>
+          </div>
+          <div class="context-item">
+            <div class="ctx-label">CTA intent</div>
+            <div class="ctx-val">Rollup Data Rooms + CoverPanda Services clean books angle. Most direct product CTA in the series.</div>
+          </div>
+        </div>
+
+        <div class="entity-tags">
+          <span class="tag rollup">Rollup — Data Rooms</span>
+          <span class="tag services">CoverPanda Services</span>
+          <span class="tag bandb">B&amp;B — capital network</span>
+        </div>
+
+        <div class="sources">
+          <div class="src-label">Sources</div>
+          <ul>
+            <li><a href="https://www.franchisetimes.com/franchise_insights/as-private-equity-winds-shift-challenges-for-some-and-more-opportunities-for-others/article_2f64f093-df28-42bb-9151-c63e85fdab48.html" target="_blank">As Private Equity Winds Shift — Franchise Times (Alicia Miller)</a><span class="src-date">Apr 29, 2026</span></li>
+            <li><a href="https://www.franchisewire.com/why-2026-is-shaping-up-as-a-big-year-for-franchise-ma/" target="_blank">Why 2026 Is Shaping Up as a Big Year for Franchise M&A — FranchiseWire</a><span class="src-date">Jan 31, 2026</span></li>
+            <li><a href="https://www.franchisewire.com/franchise-ma-activity-powers-growth-in-q1-2026/" target="_blank">Franchise M&A Activity Powers Growth in Q1 2026 — FranchiseWire</a><span class="src-date">Apr 19, 2026</span></li>
+            <li><a href="https://www.franchisetimes.com/franchise_finance/why-private-equity-investors-are-getting-active-at-the-franchise-unit-level/article_95e4f712-67f6-4d3a-94fa-37415ecdee5e.html" target="_blank">Why PE Investors Are Getting Active at the Franchise Unit Level — Franchise Times</a><span class="src-date">Jan 29, 2026</span></li>
+            <li><a href="http://www.franchise.org/2026/03/private-equity-options-for-growth-what-multi-unit-franchisees-should-know-before-making-a-deal/" target="_blank">Private Equity Options for Growth: What Multi-Unit Franchisees Should Know — IFA</a><span class="src-date">Mar 2026</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 5 -->
+  <div class="panel" id="panel-4">
+    <div class="series-progress">
+      <div class="prog-step done"></div>
+      <div class="prog-step done"></div>
+      <div class="prog-step done"></div>
+      <div class="prog-step done"></div>
+      <div class="prog-step active"></div>
+    </div>
+    <div class="post-card">
+      <div class="post-header">
+        <div class="post-meta">
+          <div class="post-number" style="color:#14131a">Post 05 of 05</div>
+          <div class="post-title">The CoverPanda Thesis</div>
+          <div class="post-angle">Ties the full arc together. Every trend in the series points to the same root problem — and this is why we built what we built.</div>
+        </div>
+        <button class="copy-btn" onclick="copyPost(4)">Copy post</button>
+      </div>
+      <div class="post-body">
+        <div class="post-copy" id="copy-4">Every trend shaping franchising in 2026 points to the same problem.
+
+Franchisors are scaling faster than their infrastructure can support. Franchisees expect more. PE buyers want proof. And the brands that make it through the next two years will look fundamentally different from the ones that don't.
+
+It isn't a marketing problem. It isn't a concept problem.
+
+It's an infrastructure problem.
+
+That's the reason CoverPanda exists.
+
+We automate your royalties and give you the financial insights to coach your franchisees.
+
+That's the pitch. And it maps directly to the three forces the research keeps pointing to:
+
+Development — fractional financial leadership at the brand level, so you can scale without $200k in overhead before the revenue justifies it.
+
+Operations — onboarding and support infrastructure that turns signings into successful operators, not just unit counts.
+
+Exit readiness — clean books, real-time unit economics, and a data room that makes you look like a PE-ready business from day one.
+
+Software only. Services only. Or both.
+
+Same ICP, three entry points, one motion.
+
+If you're building a franchise brand and you're managing royalties in a spreadsheet, running your franchisee P&Ls in QuickBooks, or going into investor conversations without clean financial data — that's who we built this for.
+
+We're early, and we want the right brands in the room with us.</div>
+
+        <div class="context-strip">
+          <div class="context-item">
+            <div class="ctx-label">Hook strategy</div>
+            <div class="ctx-val">Pulls the thread from all four prior posts. Reader who followed the series gets a payoff. Cold reader still gets a complete argument.</div>
+          </div>
+          <div class="context-item">
+            <div class="ctx-label">Tone</div>
+            <div class="ctx-val">Founder voice, most direct in the series. The vulnerability of "we're early" makes the CTA feel genuine rather than promotional.</div>
+          </div>
+          <div class="context-item">
+            <div class="ctx-label">CTA intent</div>
+            <div class="ctx-val">Active inbound invite. "We want the right brands in the room with us" — opens conversations without a hard sales ask.</div>
+          </div>
+        </div>
+
+        <div class="entity-tags">
+          <span class="tag all">Full three-entity thesis</span>
+          <span class="tag rollup">Rollup</span>
+          <span class="tag services">CoverPanda Services</span>
+          <span class="tag bandb">B&amp;B</span>
+        </div>
+
+        <div class="sources">
+          <div class="src-label">Sources &amp; series recap</div>
+          <ul>
+            <li><a href="https://tour.franchisebusinessreview.com/posts/key-forces-shaping-franchising-in-the-year-ahead/" target="_blank">Significant Shifts in Franchising in 2026 — FBR</a><span class="src-date">2026</span></li>
+            <li><a href="https://franlift.com/struggling-with-stalled-growth-how-fractional-franchise-sales-breaks-emerging-brand-purgatory/" target="_blank">Emerging Brand Purgatory — FranLift</a><span class="src-date">2026</span></li>
+            <li><a href="https://www.franchising.com/articles/20260322_from_signing_to_stability_onboarding_is_the_most_critical_phase_in_fran.html" target="_blank">From Signing to Stability — Franchising.com</a><span class="src-date">Mar 2026</span></li>
+            <li><a href="https://www.franchisetimes.com/franchise_insights/as-private-equity-winds-shift-challenges-for-some-and-more-opportunities-for-others/article_2f64f093-df28-42bb-9151-c63e85fdab48.html" target="_blank">As PE Winds Shift — Franchise Times</a><span class="src-date">Apr 2026</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULL SOURCE LIBRARY -->
+  <div class="ref-section">
+    <h2>Full Source Library</h2>
+    <p class="ref-sub">All articles confirmed published in 2026. Organized by topic.</p>
+    <div class="ref-grid">
+      <div class="ref-col">
+        <h3>Fractional Talent</h3>
+        <div class="ref-list">
+          <div class="ref-item">
+            <a href="https://tour.franchisebusinessreview.com/posts/key-forces-shaping-franchising-in-the-year-ahead/" target="_blank">Significant Shifts in Franchising in 2026</a>
+            <div class="ref-source">Franchise Business Review</div>
+            <span class="ref-date">2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="https://tour.franchisebusinessreview.com/posts/franchising-predictions-2026/" target="_blank">Top Franchising Predictions for 2026</a>
+            <div class="ref-source">Franchise Business Review</div>
+            <span class="ref-date">2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="https://franlift.com/struggling-with-stalled-growth-how-fractional-franchise-sales-breaks-emerging-brand-purgatory/" target="_blank">How Fractional Franchise Sales Breaks "Emerging Brand Purgatory"</a>
+            <div class="ref-source">FranLift</div>
+            <span class="ref-date">2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="https://franlift.com/fractional-franchise-sales-the-secret-weapon-for-sustainable-brand-expansion/" target="_blank">Fractional Franchise Sales: The Secret Weapon</a>
+            <div class="ref-source">FranLift</div>
+            <span class="ref-date">2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="https://enderezalaw.com/the-smart-franchisors-2026-strategy-partnering-with-fractional-general-counsel-for-legal-readiness/" target="_blank">2026 Franchise Strategy: Why Fractional General Counsel Matters</a>
+            <div class="ref-source">Endereza Law</div>
+            <span class="ref-date">2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="https://www.franchising.com/articles/20260322_from_signing_to_stability_onboarding_is_the_most_critical_phase_in_fran.html" target="_blank">From Signing to Stability: Onboarding is the Most Critical Phase</a>
+            <div class="ref-source">Franchising.com</div>
+            <span class="ref-date">Mar 22, 2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="https://www.thefranchisewoman.com/2026/03/25/building-franchise-growth-that-fits-fractional-leadership-systems-and-community/" target="_blank">Building Franchise Growth That Fits: Fractional Leadership</a>
+            <div class="ref-source">The Franchise Woman</div>
+            <span class="ref-date">Mar 25, 2026</span>
+          </div>
+        </div>
+      </div>
+      <div class="ref-col">
+        <h3>PE, M&amp;A &amp; Exit Readiness</h3>
+        <div class="ref-list">
+          <div class="ref-item">
+            <a href="https://www.franchisetimes.com/franchise_insights/as-private-equity-winds-shift-challenges-for-some-and-more-opportunities-for-others/article_2f64f093-df28-42bb-9151-c63e85fdab48.html" target="_blank">As Private Equity Winds Shift — Challenges and Opportunities</a>
+            <div class="ref-source">Franchise Times · Alicia Miller</div>
+            <span class="ref-date">Apr 29, 2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="https://www.franchisetimes.com/franchise_finance/why-private-equity-investors-are-getting-active-at-the-franchise-unit-level/article_95e4f712-67f6-4d3a-94fa-37415ecdee5e.html" target="_blank">Why PE Investors Are Getting Active at the Franchise Unit Level</a>
+            <div class="ref-source">Franchise Times</div>
+            <span class="ref-date">Jan 29, 2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="https://www.franchisewire.com/why-2026-is-shaping-up-as-a-big-year-for-franchise-ma/" target="_blank">Why 2026 Is Shaping Up as a Big Year for Franchise M&A</a>
+            <div class="ref-source">FranchiseWire</div>
+            <span class="ref-date">Jan 31, 2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="https://www.franchisewire.com/franchise-ma-activity-powers-growth-in-q1-2026/" target="_blank">Franchise M&A Activity Powers Growth in Q1 2026</a>
+            <div class="ref-source">FranchiseWire</div>
+            <span class="ref-date">Apr 19, 2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="http://www.franchise.org/2026/03/private-equity-options-for-growth-what-multi-unit-franchisees-should-know-before-making-a-deal/" target="_blank">Private Equity Options for Growth: What Multi-Unit Franchisees Should Know</a>
+            <div class="ref-source">International Franchise Association</div>
+            <span class="ref-date">Mar 2026</span>
+          </div>
+          <div class="ref-item">
+            <a href="https://www.wraysearch.com/restaurant-hospitality-franchise-foodservice-insights/ray-kelley-restaurant-franchise-landscape-private-equity" target="_blank">The Restaurant Franchise Landscape: A Compelling Platform for PE &amp; M&A</a>
+            <div class="ref-source">Wray Executive Search</div>
+            <span class="ref-date">2026</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Entity legend -->
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot" style="background:var(--rollup)"></div><strong>Rollup</strong> — Financial OS: royalty automation, data warehouse, AI coaching, Data Rooms</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--services)"></div><strong>CoverPanda Services</strong> — Digital back-office: white-labeled CFO/COO + franchisee bookkeeping/payroll/tax</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--bandb)"></div><strong>B&amp;B Management Co</strong> — Founder-led advisory + capital network (adjacent)</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(idx) {
+  document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  document.querySelectorAll('.panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+}
+
+function copyPost(idx) {
+  const el = document.getElementById('copy-'+idx);
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btns = document.querySelectorAll('.copy-btn');
+    const btn = btns[idx];
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy post';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
